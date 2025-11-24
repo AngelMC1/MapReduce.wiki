@@ -919,13 +919,10 @@ Cliente → JobClient → ResourceManager → ApplicationMaster
 
 ---
 
-## Contacto y Soporte
-
-**Repositorio:** https://github.com/AngelMC1/MapReduce
-
-**Licencia:** Proyecto académico - EAFIT 2025-2
-
-**Curso:** Telemática
+## Integrantes:
+- Miguel Angel Correa Piedrahita
+- Samuel Lenis Mira
+- Jose David Cardenas
 
 
 
