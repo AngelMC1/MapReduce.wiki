@@ -8,7 +8,7 @@
 4. [Implementación MapReduce](#implementacion-mapreduce)
 5. [API REST](#api-rest)
 6. [Scripts y Automatización](#scripts-y-automatizacion)
-7. [Deployment en Hadoop/AWS](#deployment-en-hadoopaws)
+7. [Arquitectura](#arquitectura)
 8. [Guía de Uso](#guia-de-uso)
 
 ---
@@ -539,112 +539,9 @@ python convertir_json_a_csv.py
 
 ---
 
-## Deployment en Hadoop/AWS
+## Arquitectura
 
-### HDFS (Hadoop Distributed File System)
-
-HDFS es el sistema de archivos distribuido de Hadoop.
-
-**Carpeta:** `hdfs/`
-
-**Script:** `upload_to_hdfs.sh`
-
-**Funcionalidad:**
-```bash
-#!/bin/bash
-
-# 1. Verifica que Hadoop esté disponible
-if ! command -v hdfs &> /dev/null; then
-    echo "ERROR: Comando 'hdfs' no encontrado."
-    exit 1
-fi
-
-# 2. Verifica que HDFS esté corriendo
-if ! hdfs dfsadmin -report &> /dev/null; then
-    echo "ERROR: HDFS no está corriendo."
-    exit 1
-fi
-
-# 3. Crea directorio en HDFS
-hdfs dfs -mkdir -p /data/input
-
-# 4. Sube archivo a HDFS
-hdfs dfs -put -f ../dataset/datos.csv /data/input/
-
-# 5. Verifica la subida
-hdfs dfs -test -e /data/input/datos.csv
-hdfs dfs -ls /data/input/datos.csv
-```
-
-**Uso:**
-```bash
-cd hdfs
-bash upload_to_hdfs.sh
-```
-
-### Ejecución en Hadoop
-
-**Una vez los datos están en HDFS:**
-
-```bash
-# Ejecutar job MapReduce en Hadoop
-python mapreduce/job.py -r hadoop hdfs:///data/input/datos.csv
-```
-
-**MRJob automáticamente:**
-- Detecta el flag `-r hadoop`
-- Se conecta al cluster Hadoop
-- Distribuye el job a los nodos
-- Ejecuta Mapper, Combiner, Reducer en paralelo
-- Guarda resultados en HDFS
-
-**Descargar resultados:**
-```bash
-hdfs dfs -get /user/$USER/output/part-00000 resultado_hadoop.txt
-```
-
-### AWS EMR (Elastic MapReduce)
-
-AWS EMR es el servicio de Hadoop administrado de AWS.
-
-**Pasos para deployment:**
-
-1. **Crear bucket S3:**
-```bash
-aws s3 mb s3://mi-bucket-mapreduce
-```
-
-2. **Subir archivos a S3:**
-```bash
-aws s3 cp dataset/datos.csv s3://mi-bucket-mapreduce/input/
-aws s3 cp mapreduce/job.py s3://mi-bucket-mapreduce/code/
-```
-
-3. **Crear cluster EMR:**
-```bash
-aws emr create-cluster \
-  --name "MapReduce-Cluster" \
-  --release-label emr-6.10.0 \
-  --applications Name=Hadoop Name=Spark \
-  --instance-type m5.xlarge \
-  --instance-count 3 \
-  --use-default-roles
-```
-
-4. **Ejecutar job:**
-```bash
-python job.py -r emr s3://mi-bucket-mapreduce/input/datos.csv \
-  --output-dir=s3://mi-bucket-mapreduce/output/
-```
-
-5. **Descargar resultados:**
-```bash
-aws s3 cp s3://mi-bucket-mapreduce/output/part-00000 resultado_emr.txt
-```
-
-**Nota:** MRJob maneja automáticamente la configuración y ejecución en EMR.
-
----
+![WhatsApp Image 2025-11-23 at 7 05 19 PM](https://github.com/user-attachments/assets/7d3973ad-8123-464f-8fee-bf9cc519542f)
 
 ## Guía de Uso
 
