@@ -642,70 +642,6 @@ python convertir_json_a_csv.py
 .\ejecutar_proyecto.ps1
 ```
 
-### Solución de Problemas
-
-**"python no se reconoce..."**
-- Python no está instalado o no está en el PATH
-- Descargar de https://python.org
-- Durante instalación, marcar "Add Python to PATH"
-
-**"No se puede cargar el archivo... ejecución de scripts"**
-- Ejecutar como administrador:
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
-```
-
-**"ModuleNotFoundError: No module named 'mrjob'"**
-- Activar entorno virtual: `.\venv\Scripts\Activate.ps1`
-- Instalar dependencias: `pip install -r requirements.txt`
-
-**"FileNotFoundError: datos.csv"**
-- Ejecutar conversor: `python convertir_json_a_csv.py`
-
-**Problemas con HDFS:**
-- Verificar que Hadoop esté instalado: `hdfs version`
-- Verificar servicios: `jps` (debe mostrar NameNode, DataNode)
-- Iniciar HDFS: `start-dfs.sh`
-
-### Comandos Útiles
-
-**Ver logs de MRJob:**
-```bash
-python mapreduce/job.py dataset/datos.csv --verbose
-```
-
-**Ejecutar con más workers (paralelo):**
-```bash
-python mapreduce/job.py dataset/datos.csv --num-cores=4
-```
-
-**Ver solo salida sin logs:**
-```bash
-python mapreduce/job.py dataset/datos.csv --no-output
-```
-
-**Ejecutar en modo Hadoop:**
-```bash
-python mapreduce/job.py -r hadoop hdfs:///data/input/datos.csv
-```
-
-**Verificar sintaxis Python:**
-```bash
-python -m py_compile mapreduce/job.py
-```
-
-**Ver dependencias instaladas:**
-```bash
-pip list
-```
-
-**Actualizar dependencias:**
-```bash
-pip install --upgrade -r requirements.txt
-```
-
----
-
 ## Conceptos Académicos
 
 ### Paradigma MapReduce
@@ -741,57 +677,7 @@ MapReduce es un modelo de programación para procesar grandes conjuntos de datos
 
 **Veredicto:** MRJob es ideal para desarrollo, prototipado y proyectos académicos. Hadoop nativo para producción a gran escala.
 
-### Arquitectura Hadoop
-
-**Componentes principales:**
-
-1. **HDFS (Storage):**
-   - NameNode: Metadatos del filesystem
-   - DataNode: Almacenamiento real de bloques
-   - Replicación: 3 copias por defecto
-
-2. **YARN (Resource Management):**
-   - ResourceManager: Asignación de recursos
-   - NodeManager: Ejecución de tareas
-   - ApplicationMaster: Coordinación de jobs
-
-3. **MapReduce (Processing):**
-   - JobTracker: Coordinación de jobs (legacy)
-   - TaskTracker: Ejecución de tasks (legacy)
-   - En YARN: ApplicationMaster maneja jobs
-
-**Flujo de ejecución:**
 ```
-Cliente → JobClient → ResourceManager → ApplicationMaster
-    → Map Tasks (distribuidos) → Shuffle & Sort
-    → Reduce Tasks (distribuidos) → Output a HDFS
-```
-
-### FastAPI vs Frameworks Tradicionales
-
-**FastAPI:**
-- Moderno (Python 3.10+)
-- Async nativo
-- Validación automática (Pydantic)
-- Documentación automática (OpenAPI)
-- Alto performance
-
-**Flask:**
-- Tradicional
-- Sync por defecto
-- Simple y minimalista
-- Gran ecosistema
-
-**Django:**
-- Full-stack
-- ORM integrado
-- Admin panel
-- Más pesado
-
-**Veredicto:** FastAPI es ideal para APIs modernas, microservicios y proyectos que requieren alta performance.
-
----
-
 ## Referencias
 
 **MapReduce:**
@@ -802,17 +688,8 @@ Cliente → JobClient → ResourceManager → ApplicationMaster
 - MRJob Documentation: https://mrjob.readthedocs.io/
 - MRJob GitHub: https://github.com/Yelp/mrjob
 
-**FastAPI:**
-- FastAPI Documentation: https://fastapi.tiangolo.com/
-- Pydantic: https://docs.pydantic.dev/
-
 **AWS EMR:**
 - EMR Documentation: https://docs.aws.amazon.com/emr/
-- EMR Best Practices: https://aws.amazon.com/emr/features/
-
-**Python:**
-- Python Documentation: https://docs.python.org/3/
-- PEP 8 Style Guide: https://pep8.org/
 
 ---
 
