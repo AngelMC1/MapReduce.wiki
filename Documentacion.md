@@ -21,7 +21,6 @@ Este proyecto implementa el paradigma MapReduce para análisis de datos de produ
 - Python 3.10+
 - MRJob 0.7.4 (Framework MapReduce)
 - FastAPI 0.109.0 (API REST)
-- Uvicorn 0.27.0 (Servidor ASGI)
 - Pandas 2.1.4 (Manipulación de datos)
 
 **Funcionalidades:**
@@ -368,15 +367,6 @@ Mapper 1 → Combiner → Red → Reducer
 
 ### FastAPI
 
-FastAPI es un framework moderno para construir APIs con Python 3.10+.
-
-**Características:**
-- Alto rendimiento (similar a NodeJS y Go)
-- Validación automática de datos
-- Documentación interactiva automática (Swagger)
-- Type hints nativos de Python
-- Async/await support
-
 ### Estructura de la API
 
 **Archivo:** `api/main.py`
@@ -677,7 +667,6 @@ MapReduce es un modelo de programación para procesar grandes conjuntos de datos
 
 **Veredicto:** MRJob es ideal para desarrollo, prototipado y proyectos académicos. Hadoop nativo para producción a gran escala.
 
-```
 ## Referencias
 
 **MapReduce:**
